@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Data App{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 820px;">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-1">Welcome</h1>
+      <div class="text-muted">
+        Upload a CSV with columns
+        <code>category</code>, <code>subcategory</code>, <code>value</code>, <code>recorde d_at</code>.
+      </div>
+    </div>
+
+    <a class="btn btn-outline-success" href="/export/excel">
+      Export Excel
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Import records</h2>
+
+      <form
+        id="upload-form"
+        method="post"
+        action="/upload"
+        enctype="multipart/form-data"
+      >
+        <div class="mb-3">
+          <label for="csvFile" class="form-label">Choose CSV file</label>
+          <input
+            id="csvFile"
+            class="form-control"
+            type="file"
+            name="file"
+            accept=".csv,text/csv"
+            required
+          />
+          <div class="form-text">
+            Tip: Make sure your header row matches the required columns.
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">
+            Upload
+          </button>
+          <a class="btn btn-light" href="/charts">
+            View Charts
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-3 text-muted small">
+    If upload fails, check that your CSV is valid and the columns match exactly.
+  </div>
+</div>
+{% endblock %}

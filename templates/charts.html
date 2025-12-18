@@ -1,0 +1,15 @@
+{% extends 'base.html' %} {% block title %}Charts - Data App{% endblock %} {%
+block content %}
+<h1>Interactive Charts</h1>
+<div id="timeseries-plot"></div>
+<script>
+  fetch("/api/plotly_timeseries")
+    .then((r) => r.json())
+    .then((g) => {
+      const fig = JSON.parse(JSON.stringify(g));
+      Plotly.react("timeseries-plot", fig.data, fig.layout || {});
+    })
+    .catch((e) => console.error(e));
+</script>
+{% endblock %}
+
